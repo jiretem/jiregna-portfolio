@@ -1,0 +1,26 @@
+{
+  "name": "paperly-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private, installable multi-page document scanner.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npx http-server www -p 4173 -c-1",
+    "mobile:sync": "npm run build && npx cap sync",
+    "android:open": "npm run mobile:sync && npx cap open android",
+    "ios:open": "npm run mobile:sync && npx cap open ios",
+    "verify": "node --check app.js && node --check service-worker.js && node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.4.2",
+    "@capacitor/core": "8.4.2",
+    "@capacitor/ios": "8.4.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.4.2",
+    "http-server": "14.1.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

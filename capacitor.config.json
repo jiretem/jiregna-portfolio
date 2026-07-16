@@ -1,0 +1,17 @@
+{
+  "appId": "com.jiregna.paperly",
+  "appName": "Paperly",
+  "webDir": "www",
+  "backgroundColor": "#f4f7f5",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f4f7f5"
+  },
+  "ios": {
+    "backgroundColor": "#f4f7f5",
+    "contentInset": "never"
+  }
+}
