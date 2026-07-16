@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Paperly">
+  <rect width="512" height="512" fill="#12a27d"/>
+  <path d="M164 112h130l77 77v211H164z" fill="#fff"/>
+  <path d="M294 112v77h77" fill="#d9f6ed"/>
+  <path d="M205 251h124M205 295h124M205 339h84" fill="none" stroke="#12a27d" stroke-width="22" stroke-linecap="round"/>
+  <path d="M294 112v77h77" fill="none" stroke="#0c7e62" stroke-width="16" stroke-linejoin="round"/>
+</svg>

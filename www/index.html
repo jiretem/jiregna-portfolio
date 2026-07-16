@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fa" />
+    <meta name="description" content="A fast, private multi-page document scanner." />
+    <meta name="application-name" content="Paperly" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Paperly" />
+    <title>Paperly — Multi-page scanner</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Paperly home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28"><path d="M8.5 4.5h8.2L22 9.8v13.7H8.5z"/><path d="M16.7 4.5v5.3H22"/></svg>
+          </span>
+          <span>Paperly</span>
+        </a>
+
+        <div class="document-title-wrap">
+          <input id="documentName" class="document-name" value="Untitled scan" aria-label="Document name" maxlength="60" />
+          <span class="saved-state"><span class="saved-dot"></span><span id="saveLabel">Saved locally</span></span>
+        </div>
+
+        <div class="top-actions">
+          <button id="installBtn" class="button button-ghost" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18v2h14v-2"/></svg>
+            Install
+          </button>
+          <button id="newScanBtn" class="button button-ghost" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            New scan
+          </button>
+          <button id="exportBtn" class="button button-primary" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/></svg>
+            Export PDF
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="sidebar-heading">
+            <div>
+              <p class="eyebrow">DOCUMENT</p>
+              <h2>Pages <span id="pageCountBadge" class="count-badge">0</span></h2>
+            </div>
+            <button id="addFilesCompact" class="icon-button" type="button" aria-label="Add pages" title="Add pages">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+
+          <div id="pageList" class="page-list" aria-live="polite"></div>
+
+          <div id="sidebarEmpty" class="sidebar-empty">
+            <div class="stack-icon" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <p>Your scanned pages<br />will appear here</p>
+          </div>
+
+          <div class="sidebar-footer">
+            <p id="sidebarHint">Add several photos at once</p>
+            <button id="addFilesBtn" class="button button-secondary button-full" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5V6.5A2.5 2.5 0 0 1 6.5 4h7l2 3H19a1 1 0 0 1 1 1v9.5a2.5 2.5 0 0 1-2.5 2h-11A2.5 2.5 0 0 1 4 17.5Z"/><path d="M12 10v6m-3-3h6"/></svg>
+              Add pages
+            </button>
+          </div>
+        </aside>
+
+        <section id="stage" class="stage">
+          <div id="emptyState" class="empty-state">
+            <div class="hero-visual" aria-hidden="true">
+              <div class="scan-orbit orbit-one"></div>
+              <div class="scan-orbit orbit-two"></div>
+              <div class="paper paper-back"><span></span><span></span><span></span></div>
+              <div class="paper paper-front">
+                <div class="paper-photo">
+                  <svg viewBox="0 0 70 52"><circle cx="51" cy="15" r="6"/><path d="m7 43 18-17 11 10 9-8 18 15"/></svg>
+                </div>
+                <span></span><span></span><span class="short"></span>
+              </div>
+              <div class="scan-line"></div>
+              <div class="corner corner-tl"></div><div class="corner corner-tr"></div>
+              <div class="corner corner-bl"></div><div class="corner corner-br"></div>
+              <div class="spark spark-one"></div><div class="spark spark-two"></div>
+            </div>
+            <div class="empty-copy">
+              <p class="eyebrow eyebrow-accent">MULTI-PAGE SCANNER</p>
+              <h1>Turn every page into<br /><span>one clean document.</span></h1>
+              <p class="subcopy">Scan with your camera or import a whole batch. Reorder, clean up, and export—all from your browser.</p>
+            </div>
+            <div class="start-actions">
+              <button id="cameraBtn" class="button button-primary button-large" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h2l1.2-2h4.6l1.2 2h2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5Z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+                Scan with camera
+              </button>
+              <button id="uploadHeroBtn" class="button button-secondary button-large" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5"/></svg>
+                Import pages
+              </button>
+            </div>
+            <p class="privacy-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+              Private by design. Your files stay on this device.
+            </p>
+            <p class="legal-links"><a href="privacy.html">Privacy</a><span>·</span><a href="support.html">Support</a></p>
+          </div>
+
+          <div id="editorState" class="editor-state" hidden>
+            <div class="editor-toolbar">
+              <div class="tool-group">
+                <button id="rotateLeftBtn" class="tool-button" type="button" title="Rotate left">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V3m0 0h5M4 3l4 4a8 8 0 1 1-2 8"/></svg><span>Rotate left</span>
+                </button>
+                <button id="rotateRightBtn" class="tool-button" type="button" title="Rotate right">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8V3m0 0h-5m5 0-4 4a8 8 0 1 0 2 8"/></svg><span>Rotate right</span>
+                </button>
+              </div>
+              <span class="toolbar-divider"></span>
+              <div id="filterGroup" class="filter-group" role="group" aria-label="Image filter">
+                <button class="filter-chip active" data-filter="original" type="button">Original</button>
+                <button class="filter-chip" data-filter="enhance" type="button">Enhance</button>
+                <button class="filter-chip" data-filter="grayscale" type="button">Grayscale</button>
+                <button class="filter-chip" data-filter="bw" type="button">B&amp;W</button>
+              </div>
+              <span class="toolbar-spacer"></span>
+              <button id="deletePageBtn" class="tool-button tool-danger" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg><span>Delete</span>
+              </button>
+            </div>
+            <div id="canvasArea" class="canvas-area">
+              <div id="pageCanvas" class="page-canvas">
+                <img id="activeImage" alt="Selected scanned page" />
+              </div>
+              <div class="page-position"><span id="activePosition">Page 1 of 1</span><span>Drag thumbnails to reorder</span></div>
+            </div>
+          </div>
+
+          <div id="dropOverlay" class="drop-overlay" aria-hidden="true">
+            <div>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5h14v-5"/></svg>
+              <h2>Drop your pages here</h2>
+              <p>You can add multiple images at once</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple hidden />
+
+    <dialog id="cameraDialog" class="modal camera-modal">
+      <div class="modal-header">
+        <div><p class="eyebrow eyebrow-accent">CAMERA</p><h2>Scan a page</h2></div>
+        <button id="closeCameraBtn" class="icon-button" type="button" aria-label="Close camera">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="camera-viewport">
+        <video id="cameraVideo" autoplay muted playsinline></video>
+        <div class="camera-guide"><i></i><i></i><i></i><i></i></div>
+        <div id="cameraMessage" class="camera-message" hidden></div>
+      </div>
+      <div class="camera-actions">
+        <span id="cameraPageCount">0 pages captured</span>
+        <button id="captureBtn" class="capture-button" type="button" aria-label="Capture page"><span></span></button>
+        <button id="finishCameraBtn" class="button button-primary" type="button">Done</button>
+      </div>
+      <canvas id="captureCanvas" hidden></canvas>
+    </dialog>
+
+    <dialog id="exportDialog" class="modal export-modal">
+      <div class="modal-header">
+        <div><p class="eyebrow eyebrow-accent">EXPORT</p><h2>Ready to save</h2></div>
+        <button id="closeExportBtn" class="icon-button" type="button" aria-label="Close export">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="export-summary">
+        <div class="export-icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 13h6m-6 3h6"/></svg></div>
+        <div><h3 id="exportName">Untitled scan.pdf</h3><p id="exportMeta">1 page · PDF document</p></div>
+      </div>
+      <div class="export-options">
+        <label>Page size<select id="pageSize"><option value="auto">Fit to image</option><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+        <label>Margins<select id="pageMargin"><option value="none">None</option><option value="small">Small</option><option value="normal">Normal</option></select></label>
+      </div>
+      <div class="export-help"><strong>How it works</strong><p>Your browser’s print window will open. Choose <b>Save as PDF</b> as the destination.</p></div>
+      <button id="printPdfBtn" class="button button-primary button-full button-large" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg>
+        Open PDF export
+      </button>
+    </dialog>
+
+    <dialog id="installDialog" class="modal install-modal">
+      <div class="modal-header">
+        <div><p class="eyebrow eyebrow-accent">INSTALL PAPERLY</p><h2>Add it to your device</h2></div>
+        <button id="closeInstallBtn" class="icon-button" type="button" aria-label="Close install instructions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="installInstructions" class="install-instructions"></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript><p class="noscript">Paperly requires JavaScript to scan and edit documents.</p></noscript>
+    <script src="app.js"></script>
+  </body>
+</html>
